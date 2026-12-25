@@ -1,0 +1,25 @@
+{
+  "name": "no-commented-code",
+  "private": true,
+  "type": "module",
+  "description": "Make `sonarjs/no-commented-code` work in Oxlint",
+  "keywords": [
+    "sonarjs",
+    "comments"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "release": {
+    "extends": "../../release.config.js"
+  },
+  "lintTargets": [
+    "oxlint"
+  ],
+  "dependencies": {
+    "@oxlint/plugins": "^1.99.0",
+    "@typescript-eslint/parser": "^8.67.0",
+    "eslint-plugin-sonarjs": "^4.2.3"
+  }
+}

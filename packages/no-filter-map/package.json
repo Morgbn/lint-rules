@@ -1,0 +1,24 @@
+{
+  "name": "no-filter-map",
+  "private": true,
+  "type": "module",
+  "description": "Disallow `.filter().map()`, `.filter().flatMap()` and `.map().filter()` chains in favor of a single `reduce`",
+  "keywords": [
+    "performance",
+    "array"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "release": {
+    "extends": "../../release.config.js"
+  },
+  "lintTargets": [
+    "eslint",
+    "oxlint"
+  ],
+  "dependencies": {
+    "@oxlint/plugins": "^1.99.0"
+  }
+}

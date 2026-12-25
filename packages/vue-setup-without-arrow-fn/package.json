@@ -1,0 +1,24 @@
+{
+  "name": "vue-setup-without-arrow-fn",
+  "private": true,
+  "type": "module",
+  "description": "Enforce function declarations over arrow functions at the root of Vue 3 `<script setup>`",
+  "keywords": [
+    "vue",
+    "script-setup"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "release": {
+    "extends": "../../release.config.js"
+  },
+  "lintTargets": [
+    "eslint",
+    "oxlint"
+  ],
+  "dependencies": {
+    "@oxlint/plugins": "^1.99.0"
+  }
+}

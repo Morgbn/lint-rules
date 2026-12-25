@@ -1,0 +1,25 @@
+{
+  "name": "vue-declaration-order",
+  "private": true,
+  "type": "module",
+  "description": "Enforce the declaration order in Vue 3 `<script setup>`",
+  "keywords": [
+    "vue",
+    "script-setup",
+    "order"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "release": {
+    "extends": "../../release.config.js"
+  },
+  "lintTargets": [
+    "eslint",
+    "oxlint"
+  ],
+  "dependencies": {
+    "@oxlint/plugins": "^1.99.0"
+  }
+}

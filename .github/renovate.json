@@ -1,0 +1,43 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":semanticCommits", "schedule:weekly"],
+  "timezone": "Europe/Paris",
+  "labels": ["dependencies"],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "commitMessagePrefix": "chore: :arrow_up:"
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "commitMessagePrefix": "chore: :arrow_up:"
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "dependencies (non-major)",
+      "automerge": true
+    },
+    {
+      "description": "nuxt-lint pins its dependencies: users only get an update through a release",
+      "matchFileNames": ["packages/nuxt-lint/package.json"],
+      "matchDepTypes": ["dependencies"],
+      "commitMessagePrefix": "fix(nuxt-lint): :arrow_up:"
+    },
+    {
+      "matchFileNames": ["packages/nuxt-lint/package.json"],
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "nuxt-lint dependencies (non-major)",
+      "automerge": true
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "commitMessagePrefix": "ci: :arrow_up:",
+      "matchUpdateTypes": ["minor", "patch", "pinDigest", "digest"],
+      "groupName": "github-actions (non-major)",
+      "automerge": true
+    }
+  ]
+}

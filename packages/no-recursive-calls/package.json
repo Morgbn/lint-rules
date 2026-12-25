@@ -1,0 +1,23 @@
+{
+  "name": "no-recursive-calls",
+  "private": true,
+  "type": "module",
+  "description": "Disallow functions calling themselves",
+  "keywords": [
+    "recursion"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/build.mjs",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "release": {
+    "extends": "../../release.config.js"
+  },
+  "lintTargets": [
+    "eslint",
+    "oxlint"
+  ],
+  "dependencies": {
+    "@oxlint/plugins": "^1.99.0"
+  }
+}
